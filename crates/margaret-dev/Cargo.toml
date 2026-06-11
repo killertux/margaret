@@ -1,0 +1,16 @@
+[package]
+name = "margaret-dev"
+description = "Dev launcher: rebuilds the whole workspace, then runs the margaret TUI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "margaret-dev"
+path = "src/main.rs"
+
+[dependencies]
+
+[lints]
+workspace = true

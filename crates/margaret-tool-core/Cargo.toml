@@ -1,0 +1,19 @@
+[package]
+name = "margaret-tool-core"
+description = "The runtime every tool server is built on: a synchronous JSON-RPC tool server over stdio."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.102"
+margaret-protocol.workspace = true
+margaret-rpc.workspace = true
+schemars = "1.2.1"
+serde_json = "1.0.150"
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+
+[lints]
+workspace = true

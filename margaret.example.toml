@@ -1,0 +1,35 @@
+# Margaret configuration — copy to one of:
+#   • ~/.config/margaret/config.toml   (recommended for the secret key; works on
+#     every platform — the OS-native dir and $XDG_CONFIG_HOME are also checked)
+#   • ./margaret.toml                  (project-local; gitignored)
+#
+# Precedence (highest wins): env vars > ./margaret.toml > home config.
+# Env equivalents: OPENROUTER_API_KEY, MARGARET_MODEL, MARGARET_THEME.
+
+# Your OpenRouter API key. Keep this in the *home* config, not in a repo.
+api_key = "sk-or-..."
+
+# OpenRouter model slug (default: openai/gpt-4o-mini).
+model = "openai/gpt-4o-mini"
+
+# LLM backend: "openrouter" (default) uses the openrouter-rs SDK and streams
+# reasoning tokens (chain-of-thought) into their own block; "llm" uses the
+# generic llm crate (no reasoning). Use a reasoning-capable model to see it.
+provider = "openrouter"
+
+# UI theme: "light" (default) or "dark". Change it live with `/theme dark` in
+# the TUI — that rewrites this key for you, preserving everything else.
+theme = "light"
+
+# Tool approval policy. Each risk class is "auto", "prompt", or "deny".
+# Defaults shown below; any field may be omitted.
+[approval]
+read_only = "auto"    # read_file, list_dir, search
+mutating  = "prompt"  # write_file, edit_file
+dangerous = "prompt"  # run_bash
+
+# Agent Skills. A skill body may embed `!`cmd`` shell-injection, which runs
+# arbitrary shell when the skill loads — ungated by the approval policy above.
+# It is OFF by default; set this (or env MARGARET_SKILL_SHELL=1) to opt in.
+[skills]
+shell = false

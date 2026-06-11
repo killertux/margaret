@@ -1,0 +1,25 @@
+[package]
+name = "margaret-rpc"
+description = "Generic, domain-agnostic JSON-RPC 2.0 peer over an async byte stream (NDJSON framing)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+thiserror = "2.0.18"
+tokio = { version = "1.52.3", features = ["rt", "macros", "io-util", "sync"] }
+tokio-stream = "0.1.18"
+tokio-util = { version = "0.7.18", features = ["codec"] }
+
+[dev-dependencies]
+# Domain types used only as sample payloads in the handshake integration test;
+# the library itself stays domain-agnostic.
+margaret-protocol = { workspace = true }
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "io-util", "macros", "time"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# `cargo run` with no `-p` launches the dev launcher, which rebuilds the whole
+# workspace (so the runtime-spawned agent/llm/tool binaries are fresh — they are
+# NOT compile-time deps of the TUI) and then runs the `margaret` TUI. Build/test
+# still narrow to this default member, so use `--workspace` for those (AGENTS.md).
+default-members = ["crates/margaret-dev"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/clemento/margaret"
+
+[workspace.dependencies]
+margaret-config = { path = "crates/margaret-config" }
+margaret-context = { path = "crates/margaret-context" }
+margaret-session = { path = "crates/margaret-session" }
+margaret-protocol = { path = "crates/margaret-protocol" }
+margaret-rpc = { path = "crates/margaret-rpc" }
+margaret-tool-core = { path = "crates/margaret-tool-core" }
+
+# Lints shared by every crate (each opts in with `[lints] workspace = true`).
+# `forbid` is absolute: no `#[allow(unsafe_code)]` can override it. Margaret has
+# no `unsafe` and shouldn't grow any — its safety story is process isolation,
+# not raw pointers.
+[workspace.lints.rust]
+unsafe_code = "forbid"

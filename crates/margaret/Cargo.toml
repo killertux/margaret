@@ -1,0 +1,19 @@
+[package]
+name = "margaret"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.102"
+margaret-config.workspace = true
+margaret-protocol.workspace = true
+margaret-rpc.workspace = true
+markdown = "1.0.0"
+ratatui = "0.30.0"
+ratatui-textarea = "0.9.1"
+serde_json = "1.0.150"
+
+[lints]
+workspace = true

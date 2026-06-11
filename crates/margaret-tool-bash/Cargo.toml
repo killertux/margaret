@@ -1,0 +1,17 @@
+[package]
+name = "margaret-tool-bash"
+description = "Margaret bash tool server: run_bash."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.102"
+margaret-tool-core.workspace = true
+schemars = "1.2.1"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+[lints]
+workspace = true

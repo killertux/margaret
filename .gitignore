@@ -1,0 +1,5 @@
+/target
+*.log
+# Project-local config may contain an API key — never commit it.
+/margaret.toml
+.DS_Store
